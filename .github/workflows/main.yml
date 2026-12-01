@@ -29,5 +29,8 @@ jobs:
       # step 4: check maven version
       - name: check maven version
         run: mvn -version
+      # step 5: Maven Clean
+      - name: Maven Clean
+        run: mvn clean
   
 
