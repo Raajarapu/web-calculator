@@ -27,6 +27,37 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
+        stage("quality-analysis") {
+            steps {
+                withSonarQubeEnv(
+                    installationName: 'sonar',
+                    credentialsId: 'sonar-token'
+                ) {
+                    sh '''
+                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+                    '''
+                }
+            }
+         stage('Quality Gate') {
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+        stage("publish-to-nexus") {
+    steps {
+        withCredentials([usernamePassword(
+            credentialsId: 'nexus',
+            usernameVariable: 'NEXUS_USERNAME',
+            passwordVariable: 'NEXUS_PASSWORD'
+        )]) {
+            sh '''
+                mvn deploy -s settings.xml
+            '''
+        }
+    }
+}
 
         stage('Docker Image Build') {
             steps {
