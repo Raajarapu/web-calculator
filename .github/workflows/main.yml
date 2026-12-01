@@ -32,5 +32,11 @@ jobs:
       # step 5: Maven Clean
       - name: Maven Clean
         run: mvn clean
+      # step 6: Maven Compile
+      - name: Maven Compile
+        run: mvn compile
+      # step 7: Maven Test
+      - name: Maven Test
+        run: mvn test
   
 
