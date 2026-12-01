@@ -17,5 +17,17 @@ jobs:
         with:
           fetch-depth: 0
       # step 2: Set up Java
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+      # step 3: check java version
+      - name: check java version
+        run: java -version
+      # step 4: check maven version
+      - name: check maven version
+        run: mvn -version
   
 
