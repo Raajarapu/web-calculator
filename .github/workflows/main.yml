@@ -69,6 +69,14 @@ jobs:
       # step 12: Docker Version
       - name: Docker Version
         run: docker --version
+      # step 13: Docker build
+      - name: Docker build
+        run: |
+          docker build -t webapp:${{ github.sha }} .
+          docker tag webapp:${{ github.sha }} webapp:latest
+      # step 14: Check Docker Images
+      - name: Check Docker Images
+        run: docker images
           
           
             
