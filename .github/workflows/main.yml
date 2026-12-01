@@ -43,11 +43,27 @@ jobs:
         env:
           SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
           SONAR_HOST_URL: ${{secrets.SONAR_HOST_URL}}
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
         run: |
            mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$SONAR_HOST_URL \
             -Dsonar.token=$SONAR_TOKEN
+        
+      # step 9: Maven Package
+      -  name: Maven Package
+         run: mvn package
+      # step 10: List Build Artifacts
+      - name: List Build Artifacts
+        run: ls -lh target/
+      # step 11: Upload Build Artifact
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-build-artifact
+          path: target/*.war
+          retention-days: 7
           
           
             
