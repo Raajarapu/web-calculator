@@ -66,6 +66,9 @@ jobs:
           name: maven-build-artifact
           path: target/*.war
           retention-days: 7
+      # step 12: Docker Version
+      - name: Docker Version
+        run: docker --version
           
           
             
