@@ -1,14 +1,14 @@
-name: job level
-on: push
-env:
-  APP_ENV: "dev"
+name: Environment changings
+on: workflow_dispatch
+inputs:
+  environment:
+    description: "Select Environment"
+    required: true
+    default: "dev"
 jobs:
-  test:
-    env:
-      APP_ENV: "test"
+  test-input:
     runs-on: ubuntu-latest
     steps:
-      - name: connecting to env
-        env:
-          APP_ENV: "prod"
-        run: echo "App connectin to $APP_ENV"
+      - name: deploy the application
+        run: echo "deplolying into ${{inputs.environment}}"
+    
