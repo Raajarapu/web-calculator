@@ -1,4 +1,4 @@
-name: Environment changings
+name: Environment changings types selections
 on: 
   workflow_dispatch:
     inputs:
