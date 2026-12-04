@@ -4,6 +4,8 @@ env:
   APP_ENV: "dev"
 jobs:
   test:
+  env:
+    APP_ENV: "test"
     runs-on: ubuntu-latest
     steps:
       - name: connecting to env
