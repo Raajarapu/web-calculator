@@ -1,8 +1,7 @@
- name: Environment variables
- on: push
- env: 
+name: Environment variables
+on: push
+env: 
    APP_ENV:"dev"
-
 jobs:
   test-build:
     runs-on: ubuntu-latest
