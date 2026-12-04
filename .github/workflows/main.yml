@@ -4,7 +4,10 @@ env:
    APP_ENV: "dev"
 jobs:
   test-build:
-    runs-on: ubuntu-latest
+  env:
+    APP_ENV: "test"
+  runs-on: ubuntu-latest
+     
     steps:
       - name: connecting to env
         run: echo "app is connectiong to $APP_ENV"
