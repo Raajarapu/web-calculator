@@ -1,4 +1,4 @@
- name: Git Clone and Maven Build
+name: Git Clone and Maven Build
 
 on:
   push:
