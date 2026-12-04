@@ -1,13 +1,13 @@
 name: Environment variables
 on: push
 env: 
-   APP_ENV: "dev"
+  APP_ENV: "dev"
 jobs:
-  test-build:
-  env:
-    APP_ENV: "test"
-  runs-on: ubuntu-latest
+  test-env:
+    env:
+      APP_ENV: "test"
+   runs-on: ubuntu-latest
      
-  steps:
-    - name: connecting to env
-    run: echo "app is connectiong to $APP_ENV"
+   steps:
+     - name: connecting to env
+     run: echo "app is connectiong to $APP_ENV"
