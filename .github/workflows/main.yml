@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: "Select Environment"
-        required: true
-        default: "dev"
+       description: "Select Environment"
+       required: true
+       default: dev
 jobs:
   test-input:
     runs-on: ubuntu-latest
