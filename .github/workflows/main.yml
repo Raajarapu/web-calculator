@@ -6,10 +6,18 @@ on:
        description: "Select Environment"
        required: true
        default: dev
+       type: choice
+       options:
+         - dev
+         - test
+         - uat
+      artifact_tag:
+        description: select git tag to deploy
+        required: true
 jobs:
   test-input:
     runs-on: ubuntu-latest
     steps:
       - name: deploy the application
-        run: echo "deplolying into ${{inputs.environment}}"
+        run: echo "deplolying the ${{inputs.artifact_tag}} app into ${{inputs.environment}}"
     
