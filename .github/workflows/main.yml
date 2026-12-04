@@ -1,62 +1,66 @@
-name: Java Application
+name: Git Clone and Maven Build
 
 on:
   push:
-    branches: 
+    branches:
       - main
-      
+
   pull_request:
     branches:
       - main
-      
+
   workflow_dispatch:
 
 jobs:
   maven-build:
-    name: clone repo and maven build
+    name: Clone Repository and Maven Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: cloning source code
-         uses: actions/checkout@v5
+      # Step 1: Clone the GitHub repository
+      - name: Checkout Source Code
+        uses: actions/checkout@v5
 
-      - name: setup java 
+      # Step 2: Set up Java
+      - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
           cache: maven
 
-      - name: java version
+      # Step 3: Check Java version
+      - name: Check Java Version
         run: java -version
 
-      - name: maven version
+      # Step 4: Check Maven version
+      - name: Check Maven Version
         run: mvn -version
 
-      - name: mvn clean
+      # Step 5: Clean previous build files
+      - name: Maven Clean
         run: mvn clean
 
-      - name: mvn compile
+      # Step 6: Compile source code
+      - name: Maven Compile
         run: mvn compile
 
-      - name: test
+      # Step 7: Run unit tests
+      - name: Maven Test
         run: mvn test
 
-      - name: package
+      # Step 8: Package application
+      - name: Maven Build
         run: mvn package
 
-      - name: list build artifact
+      # Step 9: Display generated artifacts
+      - name: List Build Artifacts
         run: ls -lh target/
 
-      - name: upload artifact
+      # Step 10: Upload Maven Build Artifact
+      - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          - name: mvn build artifact
+          name: maven-build-artifact
           path: target/*.war
           retention-days: 7
-         
-      
-    
- 
-      
-    
