@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-       description: "Select Environment"
+       description: Select Environment
        required: true
        default: dev
        type: choice
@@ -19,5 +19,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: deploy the application
-        run: echo "deplolying the ${{inputs.artifact_tag}}  app into ${{inputs.environment}}"
+        run: echo "deplolying the ${{inputs.artifact_tag}} app into ${{inputs.environment}}"
     
