@@ -1,6 +1,6 @@
 name: job level
 on: push
-evn:
+env:
   APP_ENV: "dev"
 jobs:
   test:
