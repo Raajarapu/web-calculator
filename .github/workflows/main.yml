@@ -11,4 +11,9 @@ jobs:
        - name: step1
          id: step1
          run: echo "version=0.1">>$GITHUB_OUTPUT
-         
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the app
+        run: echo "deploy version ${{needs.build.outputs.version}}"
