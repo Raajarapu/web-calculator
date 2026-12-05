@@ -1,5 +1,8 @@
-name: build & deploy
+ name: build & deploy
 on: 
+  push:
+    branches:
+      - main
   pull_request:
     types:
       - opened
@@ -7,6 +10,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main'
     steps:
       - name: build step
-        run: echo "building the appln"
+        run: echo "building the application"
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    steps:
+      - name: deploy step
+        run: echo "app is deploying"
