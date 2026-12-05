@@ -3,12 +3,19 @@ name: test-outputs
 on: push
 
 jobs:
-  job1:
+  build:
+    outputs:
+      version: ${{ steps.step1.outputs.version }}
     runs-on: ubuntu-latest
 
     steps:
       - name: step1
         id: step1
         run: echo "version=0.1" >> $GITHUB_OUTPUT
-      # - name: step2
-      #   run: echo "the version ${{ steps.step1.outputs.version }}"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the app 
+        run: echo " deploy version ${{ needs.build.outputs.version}}"
