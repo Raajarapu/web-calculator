@@ -1,19 +1,13 @@
-name: test-outputs
-
-on: push
-
+name: Test-if
+on: 
+  push:
+    branches:
+      - main
+      - test
 jobs:
-  build:
-     outputs:
-       version: ${{steps.step1.outputs.version}}
-     runs-on: ubuntu-latest
-     steps:
-       - name: step1
-         id: step1
-         run: echo "version=0.1">>$GITHUB_OUTPUT
-  deploy:
-    needs: build
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: deploy the app
-        run: echo "deploy version ${{needs.build.outputs.version}}"
+      - name: run if main branch push
+        if: github.ref == 'refs/heads/main'
+        run: echo "this is manual"
