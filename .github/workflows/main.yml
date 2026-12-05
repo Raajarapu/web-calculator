@@ -1,9 +1,12 @@
-name: If with OR
-on: push
+name: build & deploy
+on: 
+  pull_request:
+    types:
+      - opened
+      - synchronize
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: run if or
-        if: github.actor == 'Raajarapu' || github.actor  == 'ddevsec-blip'
-        run: echo "triggered"
+      - name: build step
+        run: echo "building the application"
