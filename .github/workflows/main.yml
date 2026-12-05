@@ -52,25 +52,33 @@ jobs:
         run: mvn test
 
       # Step 8: SonarQube Analysis
-      - name: SonarQube Code Analysis
+            # Step 5: SonarQube Analysis and Nexus Deployment
+      - name: Build Analyze and Deploy
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
           NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
           NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
         run: |
-          mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+          mvn -s settings.xml clean verify \
+            org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            deploy \
             -Dsonar.projectKey=pr-1 \
             -Dsonar.host.url=$SONAR_HOST_URL \
             -Dsonar.token=$SONAR_TOKEN
-      - name: mvn build 
+
+      # Step 9: Maven Package
+      - name: Maven Build
         run: mvn package
-      - name: List build artifacts
-        run: ls -ls target/
-      - name: upload build artifact
+
+      # Step 10: List Build Artifacts
+      - name: List Build Artifacts
+        run: ls -lh target/
+
+      # Step 11: Upload Build Artifact
+      - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Maven build artifact
+          name: maven-build-artifact
           path: target/*.war
           retention-days: 7
-
