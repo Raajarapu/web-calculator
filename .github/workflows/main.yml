@@ -9,5 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: run if main branch push
-        if: github.ref == 'refs/heads/main'
+        if: github.ref_name == 'main'
+        run: echo "this is main"
+      - name: run this step
         run: echo "this is manual"
+
